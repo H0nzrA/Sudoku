@@ -4,18 +4,24 @@
 #include <SDL2/SDL.h>
 #include <iostream>
 #include "error_managment.hpp"
+#include "Constants.hpp"
 
 class Game
 {
     private:
-        SDL_Window* window;
+        SDL_Window*     window;
+        bool            running;
+        SDL_Event       event;
+        SDL_Renderer*    renderer;
 
     public:
         Game();
         ~Game();
+        void    run();
 
-    public:
-        void run();
+    private:
+        void    eventHandling();
+        void    draw();
 };
 
 #endif
