@@ -1,4 +1,4 @@
-#include "../inc/Game.hpp"
+#include "Game.hpp"
 
 Game::Game() :
         running(true)
@@ -6,16 +6,22 @@ Game::Game() :
     if (SDL_Init(SDL_INIT_EVERYTHING) != 0)
         ErrorManager::throw_error("Initialization", SDL_GetError());
 
+    // Initialize window
     window = SDL_CreateWindow(
         "Sudoku Solver",
         SDL_WINDOWPOS_CENTERED,
         SDL_WINDOWPOS_CENTERED,
-        800,
-        600,
+        Constants::Window::WIDTH,
+        Constants::Window::HEIGHT,
         SDL_WINDOW_SHOWN
     );
     if (window == nullptr)
         ErrorManager::throw_error("Window Creation", SDL_GetError());
+
+    // Initialize Renderer
+    renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+    if (renderer == nullptr)
+        ErrorManager::throw_error("Renderer Creation", SDL_GetError());
 }
 
 Game::~Game()
@@ -26,15 +32,23 @@ Game::~Game()
         window = nullptr;
     }
 
+    if (renderer)
+    {
+        SDL_DestroyRenderer(renderer);
+        renderer = nullptr;
+    }
+
     SDL_Quit();
 }
 
 void    Game::run()
 {
+    std::cout << "[Starting] ... " << std::endl;
     /* Main loop */
     while (running)
     {
         eventHandling();
+        draw();
     }
 }
 
@@ -53,4 +67,15 @@ void    Game::eventHandling()
                 break;
         }
     }
+}
+
+void    Game::draw()
+{
+    // Background color and render
+    Utils::render_draw_color(renderer, Constants::Colors::BACKGROUND);
+    SDL_RenderClear(renderer);
+
+    board.draw(renderer);
+
+    SDL_RenderPresent(renderer);
 }
