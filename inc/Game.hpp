@@ -4,7 +4,6 @@
 #include <SDL2/SDL.h>
 #include <iostream>
 #include "error_managment.hpp"
-#include "Constants.hpp"
 
 class Game
 {
@@ -12,7 +11,6 @@ class Game
         SDL_Window*     window;
         bool            running;
         SDL_Event       event;
-        SDL_Renderer*    renderer;
 
     public:
         Game();
@@ -21,7 +19,6 @@ class Game
 
     private:
         void    eventHandling();
-        void    draw();
 };
 
 #endif
