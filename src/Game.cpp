@@ -61,7 +61,6 @@ void    Game::eventHandling()
     {
         switch (event.type)
         {
-            std::cout << "[Quiting]\n";
             case SDL_QUIT:
                 running = false;
                 break;
