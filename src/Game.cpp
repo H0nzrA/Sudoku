@@ -30,12 +30,14 @@ Game::~Game()
     {
         SDL_DestroyWindow(window);
         window = nullptr;
+        std::cout << "[Window destroy]" << std::endl;
     }
-
+    
     if (renderer)
     {
         SDL_DestroyRenderer(renderer);
         renderer = nullptr;
+        std::cout << "[Render destroy]" << std::endl;
     }
 
     SDL_Quit();
@@ -50,6 +52,7 @@ void    Game::run()
         eventHandling();
         draw();
     }
+    std::cout << "... [Close]" << std::endl;
 }
 
 void    Game::eventHandling()
@@ -58,8 +61,8 @@ void    Game::eventHandling()
     {
         switch (event.type)
         {
+            std::cout << "[Quiting]\n";
             case SDL_QUIT:
-                std::cout << "[Quit] Close Game\n";
                 running = false;
                 break;
 
