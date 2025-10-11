@@ -5,7 +5,7 @@
 # Compiler settings
 CXX = g++
 CXX_FLAGS = -g -Wall -Wextra -Werror
-SDL_FLAGS = `sdl2-config --cflags --libs`
+SDL_FLAGS = `sdl2-config --cflags --libs` -lSDL2_ttf
 
 # Directories
 SRC_DIR = src

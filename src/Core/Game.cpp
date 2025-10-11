@@ -4,7 +4,10 @@ Game::Game() :
         running(true)
 {
     if (SDL_Init(SDL_INIT_EVERYTHING) != 0)
-        ErrorManager::throw_error("Initialization", SDL_GetError());
+        ErrorManager::throw_error("[SDL] Initialization", SDL_GetError());
+
+    if (TTF_Init() != 0)
+        ErrorManager::throw_error("[FONT] Initialization", TTF_GetError());
 
     // Initialize window
     window = SDL_CreateWindow(

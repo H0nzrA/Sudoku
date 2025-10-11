@@ -2,6 +2,7 @@
 #define ERROR_MAMAGMENT_HPP
 
 #include <exception>
+#include <iostream>
 
 namespace ErrorManager
 {

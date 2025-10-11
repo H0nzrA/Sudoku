@@ -9,6 +9,9 @@ Board::Board() :
     cell_height = height / Constants::Board::GRID_SIZE;
 }
 
+Board::~Board()
+{}
+
 void    Board::draw(SDL_Renderer* renderer)
 {
     Utils::render_draw_color(renderer, Constants::Colors::BOARD_BG_COLOR),
