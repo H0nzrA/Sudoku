@@ -3,10 +3,10 @@
 
 #include <SDL2/SDL.h>
 #include <iostream>
-#include "error_managment.hpp"
-#include "Constants.hpp"
-#include "Utils.hpp"
-#include "Board.hpp"
+#include "Utils/error_managment.hpp"
+#include "Utils/Constants.hpp"
+#include "Utils/Utils.hpp"
+#include "Components/Board.hpp"
 
 class Game
 {

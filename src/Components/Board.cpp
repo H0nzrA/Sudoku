@@ -1,4 +1,4 @@
-#include "Board.hpp"
+#include "Components/Board.hpp"
 
 Board::Board() :
     width(Constants::Board::WIDTH), height(Constants::Board::HEIGHT)
@@ -19,7 +19,9 @@ void    Board::draw(SDL_Renderer* renderer)
 
     while (i <= Constants::Board::GRID_SIZE)
     {
-        SDL_Color c = (i % 3 == 0) ? Constants::Colors::BOARD_THICKLINES_COLOR : Constants::Colors::BOARD_LINES_COLOR;
+        SDL_Color c = (i % 3 == 0) ? 
+                        Constants::Colors::BOARD_THICKLINES_COLOR : 
+                        Constants::Colors::BOARD_LINES_COLOR;
         Utils::render_draw_color(renderer, c);
 
         SDL_RenderDrawLine(renderer, x + (i * cell_width), y, x + (i * cell_width), y + height);

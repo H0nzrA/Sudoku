@@ -1,4 +1,4 @@
-#include "Game.hpp"
+#include "Core/Game.hpp"
 
 Game::Game() :
         running(true)
@@ -30,14 +30,14 @@ Game::~Game()
     {
         SDL_DestroyWindow(window);
         window = nullptr;
-        std::cout << "[Window destroy]" << std::endl;
+        std::cout << "[Window destroyed]" << std::endl;
     }
     
     if (renderer)
     {
         SDL_DestroyRenderer(renderer);
         renderer = nullptr;
-        std::cout << "[Render destroy]" << std::endl;
+        std::cout << "[Render destroyed]" << std::endl;
     }
 
     SDL_Quit();

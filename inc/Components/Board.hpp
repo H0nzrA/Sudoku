@@ -2,8 +2,8 @@
 #define BOARD_HPP
 
 #include <SDL2/SDL.h>
-#include "Constants.hpp"
-#include "Utils.hpp"
+#include "Utils/Constants.hpp"
+#include "Utils/Utils.hpp"
 
 class Board
 {
