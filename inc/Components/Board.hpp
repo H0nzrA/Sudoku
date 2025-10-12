@@ -21,6 +21,7 @@ class Board
         int         cell_height;
 
         SDL_Rect    highlight_rect;
+        bool        editing;
         int         selected_row;
         int         selected_col;
 
@@ -35,6 +36,7 @@ class Board
     public:
         void    draw(SDL_Renderer* renderer);
         void    handle_key(SDL_Keycode code);
+        void    handle_text_input(const char* text);
 
     private:
         void    update_highlight_rect();

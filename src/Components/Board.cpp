@@ -3,6 +3,7 @@
 Board::Board() :
     width(Constants::Board::WIDTH),
     height(Constants::Board::HEIGHT),
+    editing(false),
     selected_row(4),
     selected_col(4)
 {
@@ -30,6 +31,7 @@ Board::Board() :
                 cell_height
             };
             digits[i].emplace_back(font, temp);
+            digits[i][j].setValue(0);
             j++;
         }
         i++;
@@ -80,6 +82,16 @@ void    Board::draw(SDL_Renderer* renderer)
 
 void    Board::handle_key(SDL_Keycode code)
 {
+    if (editing)
+    {
+        if (code == SDLK_RETURN || code == SDLK_KP_ENTER || code == SDLK_ESCAPE)
+        {
+            SDL_StopTextInput();
+            editing = false;
+        }
+        return ;
+    }
+
     switch (code)
     {
         case SDLK_UP:
@@ -102,6 +114,12 @@ void    Board::handle_key(SDL_Keycode code)
                 selected_col--;
             break;
 
+        case SDLK_RETURN:
+        case SDLK_KP_ENTER:
+            editing = true;
+            SDL_StartTextInput();
+            break;
+
         default:
             break;
     }
@@ -113,4 +131,22 @@ void    Board::update_highlight_rect()
     highlight_rect.y = y + selected_row * cell_height;
     highlight_rect.w = cell_width;
     highlight_rect.h = cell_height;
+}
+
+void    Board::handle_text_input(const char* text)
+{
+    if (!editing)
+        return ;
+
+    if (digits[selected_row][selected_col].getFixed() == true)
+    {
+        SDL_StopTextInput();
+        editing = false;
+        return ;
+    }
+
+    if (text[0] >= '0' && text[0] <= '9')
+        digits[selected_row][selected_col].setValue(text[0] - '0');
+
+    editing = false;
 }

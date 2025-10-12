@@ -19,6 +19,8 @@ Game::Game() :
     renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
     if (renderer == nullptr)
         ErrorManager::throw_error("Renderer Creation", SDL_GetError());
+
+    SDL_StartTextInput();
 }
 
 Game::~Game()
@@ -37,6 +39,7 @@ Game::~Game()
         std::cout << "[Render destroyed]" << std::endl;
     }
 
+    SDL_StopTextInput();
     SDL_Quit();
 }
 
@@ -64,6 +67,11 @@ void    Game::eventHandling()
 
             case SDL_KEYDOWN:
                 board.handle_key(event.key.keysym.sym);
+                break;
+
+            case SDL_TEXTINPUT:
+                std::cout << "TEXTINPUT: " << event.text.text << std::endl;
+                board.handle_text_input(event.text.text);
                 break;
 
             default:

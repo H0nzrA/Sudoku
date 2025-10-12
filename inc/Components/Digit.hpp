@@ -33,7 +33,12 @@ class Digit
 
     public:
         void    draw(SDL_Renderer* ren);
+
         void    setValue(int value);
+        int     getValue() const;
+
+        void    setFixed(bool val);
+        bool    getFixed() const;
 };
 
 #endif

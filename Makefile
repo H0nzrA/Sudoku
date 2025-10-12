@@ -17,7 +17,7 @@ OBJ_DIR = $(BUILD_DIR)/obj
 # Files
 SOURCES = $(shell find $(SRC_DIR) -name '*.cpp' -type f)
 OBJECTS := $(SOURCES:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
-TARGET = $(BIN_DIR)/sudoku.out
+TARGET = $(BIN_DIR)/sudoku.exe
 
 # =======================
 #		MAIN TARGETS		
@@ -63,6 +63,8 @@ rebuild : clean all
 run : $(TARGET)
 	@echo "=================================================="
 	./$(TARGET)
+
+frun : rebuild run
 
 # Avoid misunderstanding with file name
 .PHONY : clean all rebuild run

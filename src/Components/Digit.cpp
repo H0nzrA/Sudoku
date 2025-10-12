@@ -63,3 +63,18 @@ void    Digit::setValue(int value)
     this->display_value = (value == 0) ? "" : std::to_string(value);
     is_change = true;
 }
+
+int     Digit::getValue() const
+{
+    return value;
+}
+
+void    Digit::setFixed(bool val)
+{
+    fixed = val;
+}
+
+bool    Digit::getFixed() const
+{
+    return (fixed);
+}
