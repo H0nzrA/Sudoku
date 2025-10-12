@@ -3,12 +3,6 @@
 Game::Game() :
         running(true)
 {
-    if (SDL_Init(SDL_INIT_EVERYTHING) != 0)
-        ErrorManager::throw_error("[SDL] Initialization", SDL_GetError());
-
-    if (TTF_Init() != 0)
-        ErrorManager::throw_error("[FONT] Initialization", TTF_GetError());
-
     // Initialize window
     window = SDL_CreateWindow(
         "Sudoku Solver",
@@ -68,6 +62,10 @@ void    Game::eventHandling()
                 running = false;
                 break;
 
+            case SDL_KEYDOWN:
+                board.handle_key(event.key.keysym.sym);
+                break;
+
             default:
                 break;
         }
@@ -77,7 +75,7 @@ void    Game::eventHandling()
 void    Game::draw()
 {
     // Background color and render
-    Utils::render_draw_color(renderer, Constants::Colors::BACKGROUND);
+    Others::render_draw_color(renderer, Constants::Colors::BACKGROUND);
     SDL_RenderClear(renderer);
 
     board.draw(renderer);

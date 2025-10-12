@@ -6,7 +6,7 @@
 #include <iostream>
 #include "Utils/error_managment.hpp"
 #include "Utils/Constants.hpp"
-#include "Utils/Utils.hpp"
+#include "Utils/Others.hpp"
 #include "Components/Board.hpp"
 
 class Game
@@ -16,7 +16,7 @@ class Game
         bool            running;
         SDL_Event       event;
         SDL_Renderer*   renderer;
-        Board board;
+        Board           board;
 
     public:
         Game();

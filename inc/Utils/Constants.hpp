@@ -2,6 +2,7 @@
 #define CONSTANT_HPP
 
 #include <SDL2/SDL.h>
+#include <string>
 
 namespace Constants
 {
@@ -17,7 +18,8 @@ namespace Constants
         inline const SDL_Color BOARD_LINES_COLOR = {80, 80, 80, 1};
         inline const SDL_Color BOARD_THICKLINES_COLOR = {0, 0, 0, 1};
         inline const SDL_Color BOARD_BG_COLOR = {193, 154, 107, 1};
-        inline const SDL_Color DIGIT_COLOR = {0, 0, 0, 1};
+        inline const SDL_Color HIGHLIGHT_COLOR = {163, 124, 77, 160};
+        inline const SDL_Color DIGIT_COLOR = {0, 0, 0, 255};
     }
 
     namespace Board
@@ -25,7 +27,7 @@ namespace Constants
         inline const int GRID_SIZE = 9;
         inline const int WIDTH = 540;
         inline const int HEIGHT = 540;
-
+        inline std::string FONT_PATH = "Assets/Font/font.ttf";
     }
 }
 #endif

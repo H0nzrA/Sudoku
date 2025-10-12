@@ -2,6 +2,7 @@
 
 int main(void)
 {
+    Others::initialize_SDL_lib();
     Game game;
 
     try

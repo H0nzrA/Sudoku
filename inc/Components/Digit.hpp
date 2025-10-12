@@ -25,7 +25,7 @@ class Digit
         SDL_Texture*        texture;
 
     public:
-        Digit(TTF_Font* font, const SDL_Rect& rect);
+        Digit(TTF_Font* font, const SDL_Rect rect);
         ~Digit();
 
     private:

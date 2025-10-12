@@ -4,7 +4,9 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
 #include "Utils/Constants.hpp"
-#include "Utils/Utils.hpp"
+#include "Utils/Others.hpp"
+#include "Components/Digit.hpp"
+#include <vector>
 
 class Board
 {
@@ -18,12 +20,24 @@ class Board
         int         cell_width;
         int         cell_height;
 
+        SDL_Rect    highlight_rect;
+        int         selected_row;
+        int         selected_col;
+
         TTF_Font*   font;
+
+        std::vector<std::vector<Digit>> digits;
 
     public:
         Board();
         ~Board();
-        void draw(SDL_Renderer* renderer);
+
+    public:
+        void    draw(SDL_Renderer* renderer);
+        void    handle_key(SDL_Keycode code);
+
+    private:
+        void    update_highlight_rect();
 };
 
 #endif

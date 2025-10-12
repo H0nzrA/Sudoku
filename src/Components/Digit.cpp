@@ -1,6 +1,6 @@
 #include "Components/Digit.hpp"
 
-Digit::Digit(TTF_Font* font, const SDL_Rect& rect) : 
+Digit::Digit(TTF_Font* font, const SDL_Rect rect) : 
             value(0),
             is_change(false),
             rect(rect),
@@ -27,7 +27,7 @@ void    Digit::draw(SDL_Renderer* ren)
 
     if (is_change)
         update_texture(ren);
-    SDL_RenderCopy(ren, texture, nullptr, &rect);
+    SDL_RenderCopy(ren, texture, nullptr, &text_rect);
 }
 
 void    Digit::update_texture(SDL_Renderer* ren)
@@ -57,6 +57,8 @@ void    Digit::update_texture(SDL_Renderer* ren)
 
 void    Digit::setValue(int value)
 {
+    if (value < 0 || value > 9)
+        return ;
     this->value = value;
     this->display_value = (value == 0) ? "" : std::to_string(value);
     is_change = true;
