@@ -6,7 +6,9 @@
 #include "Utils/Constants.hpp"
 #include "Utils/Others.hpp"
 #include "Components/Digit.hpp"
+#include "Core/SudokuLogic.hpp"
 #include <vector>
+#include <random>
 
 class Board
 {
@@ -21,6 +23,7 @@ class Board
         int         cell_height;
 
         SDL_Rect    highlight_rect;
+        SDL_Color   highlight_rect_color;
         bool        editing;
         int         selected_row;
         int         selected_col;
@@ -28,10 +31,16 @@ class Board
         TTF_Font*   font;
 
         std::vector<std::vector<Digit>> digits;
+        SudokuLogic logic;
 
     public:
         Board();
         ~Board();
+
+    private:
+        std::mt19937                        gen;
+        std::uniform_int_distribution<int>  dist;
+        int                                 gen_num;
 
     public:
         void    draw(SDL_Renderer* renderer);
@@ -39,7 +48,9 @@ class Board
         void    handle_text_input(const char* text);
 
     private:
+        void    generate_fixed_cell(int g_many);
         void    update_highlight_rect();
+        void    update_highlight_rect_color(bool is_normal);
 };
 
 #endif

@@ -52,7 +52,7 @@ void    Game::run()
         eventHandling();
         draw();
     }
-    std::cout << "... [Close]" << std::endl;
+    std::cout << " ... [Closing]" << std::endl;
 }
 
 void    Game::eventHandling()
@@ -70,7 +70,6 @@ void    Game::eventHandling()
                 break;
 
             case SDL_TEXTINPUT:
-                std::cout << "TEXTINPUT: " << event.text.text << std::endl;
                 board.handle_text_input(event.text.text);
                 break;
 
