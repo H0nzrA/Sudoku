@@ -41,6 +41,22 @@ bool    Solving_backtrack::backtrack(int row, int col)
 
 bool    Solving_backtrack::solve()
 {
+    int i = 0;
+    int j = 0;
+
+    while (i < max_size)
+    {
+        j = 0;
+        while (j < max_size)
+        {
+            if (digits[i][j].getFixed() == false)
+                digits[i][j].setValue(0);
+            j++;
+        }
+
+        i++;
+    }
+
     if (backtrack(0, 0))
     {
         std::cout << "Puzzle Solve\n";
