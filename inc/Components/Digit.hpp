@@ -5,6 +5,7 @@
 #include <SDL2/SDL_ttf.h>
 #include <string>
 #include "Utils/Constants.hpp"
+#include "Utils/Others.hpp"
 
 class Digit
 {

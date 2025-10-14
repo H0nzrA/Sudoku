@@ -1,7 +1,8 @@
 #include "Core/Game.hpp"
 
 Game::Game() :
-        running(true)
+        running(true),
+        ai(board.get_digits())
 {
     // Initialize window
     window = SDL_CreateWindow(
@@ -20,6 +21,7 @@ Game::Game() :
     if (renderer == nullptr)
         ErrorManager::throw_error("Renderer Creation", SDL_GetError());
 
+    // ai.initialize(board.get_digits());
     SDL_StartTextInput();
 }
 
@@ -67,6 +69,8 @@ void    Game::eventHandling()
 
             case SDL_KEYDOWN:
                 board.handle_key(event.key.keysym.sym);
+                if (event.key.keysym.sym == SDLK_a)
+                    ai.solve();
                 break;
 
             case SDL_TEXTINPUT:

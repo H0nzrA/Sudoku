@@ -25,6 +25,12 @@ void    Digit::draw(SDL_Renderer* ren)
     if (value == 0)
         return;
 
+    if (fixed)
+    {
+        Others::render_draw_color(ren, Constants::Colors::FIXED_CELL_COLOR);
+        SDL_RenderFillRect(ren, &rect);
+    }
+
     if (is_change)
         update_texture(ren);
     SDL_RenderCopy(ren, texture, nullptr, &text_rect);

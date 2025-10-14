@@ -72,7 +72,7 @@ void    Board::draw(SDL_Renderer* renderer)
     update_highlight_rect();
     Others::render_draw_color(renderer, highlight_rect_color);
     SDL_RenderFillRect(renderer, &highlight_rect);
-    
+
     i = 0;
     j = 0;
     while (i < Constants::Board::GRID_SIZE)
@@ -188,4 +188,9 @@ void    Board::generate_fixed_cell(int g_many)
     }
     else
         generate_fixed_cell(g_many);
+}
+
+std::vector<std::vector<Digit>>& Board::get_digits()
+{
+    return digits;
 }

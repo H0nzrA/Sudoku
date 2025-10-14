@@ -8,6 +8,7 @@
 #include "Utils/Constants.hpp"
 #include "Utils/Others.hpp"
 #include "Components/Board.hpp"
+#include "Core/Solve_backtracking.hpp"
 
 class Game
 {
@@ -17,6 +18,7 @@ class Game
         SDL_Event       event;
         SDL_Renderer*   renderer;
         Board           board;
+        Solving_backtrack   ai;
 
     public:
         Game();

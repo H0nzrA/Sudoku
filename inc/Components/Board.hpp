@@ -46,6 +46,7 @@ class Board
         void    draw(SDL_Renderer* renderer);
         void    handle_key(SDL_Keycode code);
         void    handle_text_input(const char* text);
+        std::vector<std::vector<Digit>>& get_digits();
 
     private:
         void    generate_fixed_cell(int g_many);
